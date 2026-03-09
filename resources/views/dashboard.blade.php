@@ -164,7 +164,18 @@
                                 <circle cx="12" cy="7" r="4" />
                                 <path d="M5.5 21a6.5 6.5 0 0 1 13 0Z" />
                             </svg>
-                            <span>Admin Karantina</span>
+                            <span>
+                                @php
+                                    $roleLabel = match(auth()->user()->role) {
+                                        'admin' => 'Admin',
+                                        'operator' => 'Operator',
+                                        'ketua' => 'Ketua',
+                                        'kepala' => 'Kepala',
+                                        default => 'User',
+                                    };
+                                @endphp
+                                {{ $roleLabel }}
+                            </span>
                         </div>
                     </div>
 
@@ -180,88 +191,116 @@
                         </div>
                     @endif
 
-                    <p class="role-summary-text mb-3">
-                        Gunakan dashboard ini untuk mengelola data karantina kesehatan. Berikut menu modul admin yang
-                        akan digunakan untuk mengelola masing-masing jenis data.
-                    </p>
-
                     <div class="summary-cards">
-                        <div class="summary-card">
-                            <div class="summary-card-title">Modul Data</div>
-                            <div class="summary-card-value">Alat Angkut</div>
-                            <div class="summary-card-sub">Manajemen data alat angkut pada pintu masuk.</div>
-                            <a href="{{ route('admin.alat-angkut.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18" />
-                                    <path d="M7 14l4-4 4 4 4-6" />
-                                </svg>
-                                Kelola Alat Angkut
-                            </a>
-                        </div>
+                        @if(auth()->user()->role === 'user')
+                            <div class="summary-card">
+                                <div class="summary-card-title">Menu</div>
+                                <div class="summary-card-value">Pengajuan ATK</div>
+                                <div class="summary-card-sub">Buat dan pantau status pengajuan ATK Anda.</div>
+                                <a href="{{ route('atk-requests.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 3v18h18" />
+                                        <path d="M7 14l4-4 4 4 4-6" />
+                                    </svg>
+                                    Buka Pengajuan
+                                </a>
+                            </div>
+                        @endif
 
-                        <div class="summary-card">
-                            <div class="summary-card-title">Modul Data</div>
-                            <div class="summary-card-value">Kesling</div>
-                            <div class="summary-card-sub">Pengelolaan data kesehatan lingkungan.</div>
-                            <a href="{{ route('admin.kesling.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18" />
-                                    <path d="M7 14l4-4 4 4 4-6" />
-                                </svg>
-                                Kelola Kesling
-                            </a>
-                        </div>
+                        @if(auth()->user()->role === 'ketua')
+                            <div class="summary-card">
+                                <div class="summary-card-title">Menu</div>
+                                <div class="summary-card-value">Approval Ketua</div>
+                                <div class="summary-card-sub">Review, approve, atau reject pengajuan tim.</div>
+                                <a href="{{ route('ketua.atk-requests.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 3v18h18" />
+                                        <path d="M7 14l4-4 4 4 4-6" />
+                                    </svg>
+                                    Buka Approval
+                                </a>
+                            </div>
+                        @endif
 
-                        <div class="summary-card">
-                            <div class="summary-card-title">Modul Data</div>
-                            <div class="summary-card-value">Pelayanan Kesehatan</div>
-                            <div class="summary-card-sub">Data pelayanan kesehatan di wilayah kerja.</div>
-                            <a href="{{ route('admin.pelayanan-kesehatan.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18" />
-                                    <path d="M7 14l4-4 4 4 4-6" />
-                                </svg>
-                                Kelola Pelayanan Kesehatan
-                            </a>
-                        </div>
+                        @if(auth()->user()->role === 'operator')
+                            <div class="summary-card">
+                                <div class="summary-card-title">Menu</div>
+                                <div class="summary-card-value">Proses Operator</div>
+                                <div class="summary-card-sub">Proses pengajuan dan catat pergerakan stok.</div>
+                                <a href="{{ route('operator.atk-requests.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 3v18h18" />
+                                        <path d="M7 14l4-4 4 4 4-6" />
+                                    </svg>
+                                    Buka Proses
+                                </a>
+                            </div>
+                        @endif
 
-                        <div class="summary-card">
-                            <div class="summary-card-title">Modul Data</div>
-                            <div class="summary-card-value">Penumpang</div>
-                            <div class="summary-card-sub">Tambah, ubah, hapus, ekspor &amp; impor data penumpang.</div>
-                            <a href="{{ route('admin.penumpang.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18" />
-                                    <path d="M7 14l4-4 4 4 4-6" />
-                                </svg>
-                                Kelola Penumpang
-                            </a>
-                        </div>
+                        @if(auth()->user()->role === 'admin')
+                            <div class="summary-card">
+                                <div class="summary-card-title">Menu</div>
+                                <div class="summary-card-value">Master Items</div>
+                                <div class="summary-card-sub">Kelola master barang ATK dan stok.</div>
+                                <a href="{{ route('admin.atk-items.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 3v18h18" />
+                                        <path d="M7 14l4-4 4 4 4-6" />
+                                    </svg>
+                                    Buka Master
+                                </a>
+                            </div>
+                        @endif
+                    </div>
 
-                        <div class="summary-card">
-                            <div class="summary-card-title">Modul Data</div>
-                            <div class="summary-card-value">Penyakit</div>
-                            <div class="summary-card-sub">Manajemen data penyakit yang dipantau.</div>
-                            <a href="{{ route('admin.penyakit.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18" />
-                                    <path d="M7 14l4-4 4 4 4-6" />
-                                </svg>
-                                Kelola Penyakit
-                            </a>
-                        </div>
+                    <div class="chart-card">
+                        <div class="chart-card-title">Stok Barang</div>
 
-                        <div class="summary-card">
-                            <div class="summary-card-title">Modul Data</div>
-                            <div class="summary-card-value">Vektor</div>
-                            <div class="summary-card-sub">Pengelolaan data vektor dan surveilans.</div>
-                            <a href="{{ route('admin.vektor.index') }}" class="btn btn-sm btn-secondary-brand btn-icon mt-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18" />
-                                    <path d="M7 14l4-4 4 4 4-6" />
-                                </svg>
-                                Kelola Vektor
-                            </a>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 70px;">Gambar</th>
+                                        <th>Nama Barang</th>
+                                        <th class="text-end" style="width: 120px;">Stok</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse(($items ?? collect()) as $i => $item)
+                                        <tr>
+                                            <td>
+                                                @php
+                                                    $src = null;
+                                                    if (!empty($item->image_path)) {
+                                                        $path = (string) $item->image_path;
+                                                        if (preg_match('/^https?:\/\//i', $path)) {
+                                                            $src = $path;
+                                                        } elseif (str_starts_with($path, '/')) {
+                                                            $src = $path;
+                                                        } elseif (str_starts_with($path, 'assets_images/')) {
+                                                            $src = asset($path);
+                                                        } else {
+                                                            $src = \Illuminate\Support\Facades\Storage::url($path);
+                                                        }
+                                                    }
+                                                @endphp
+
+                                                @if ($src)
+                                                    <img src="{{ $src }}" alt="{{ $item->nama }}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;">
+                                                @else
+                                                    <span class="text-muted">-</span>
+                                                @endif
+                                            </td>
+                                            <td>{{ $item->nama }}</td>
+                                            <td class="text-end">{{ $item->stok }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted">Belum ada data stok barang.</td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
                         </div>
                     </div>
 

@@ -3,127 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beranda - Karantina Kesehatan</title>
+    <title>Beranda - Pengajuan Usulan Permintaan ATK</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
     <style>
         :root{ 
-            --color-main: #ffffff;
-            --color-secondary: #16b3ac;
-            --color-accent: #d2dc02;
+            --color-main: #ffffff; /* primary background */
+            --color-secondary: #16b3ac; /* brand */
+            --color-accent: #d2dc02; /* highlight */
             --text-dark: #0b2230;
         }
+        body{ background: var(--color-main); color: var(--text-dark); font-family: Figtree, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; }
+        .navbar{ background-color: var(--color-secondary) !important; padding-top: 0.4rem; padding-bottom: 0.4rem; transition: padding 0.3s ease, box-shadow 0.3s ease; }
+        .navbar .nav-link, .navbar .navbar-brand{ color: #fff !important; }
+        .navbar.scrolled{ box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
 
-        body{
-            background: #f5f7fb;
-            color: var(--text-dark);
-            font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
-
-        .navbar{
-            background-color: var(--color-secondary) !important;
-            padding-top: 0.4rem;
-            padding-bottom: 0.4rem;
-        }
-
-        .navbar .nav-link,
-        .navbar .navbar-brand{ color:#fff !important; }
-
-        .navbar-brand{ display:flex; align-items:center; gap:16px; }
-        .navbar-brand img{ height:40px; object-fit:contain; }
-
+        .navbar-brand{ display: flex; align-items: center; gap: 16px; }
+        .navbar-brand img{ height: 40px; object-fit: contain; }
         .btn-accent{
-            background: var(--color-accent);
-            color:#000;
-            border:none;
+            --bs-btn-bg: var(--color-accent);
+            --bs-btn-border-color: var(--color-accent);
+            --bs-btn-color: #000;
+            --bs-btn-hover-bg: color-mix(in srgb, var(--color-accent) 92%, #000 8%);
+            --bs-btn-hover-border-color: color-mix(in srgb, var(--color-accent) 92%, #000 8%);
+            --bs-btn-hover-color: #000;
+            --bs-btn-active-bg: color-mix(in srgb, var(--color-accent) 88%, #000 12%);
+            --bs-btn-active-border-color: color-mix(in srgb, var(--color-accent) 88%, #000 12%);
         }
-        .btn-accent:hover{ filter:brightness(.95); }
-
-        .hero-section{
-            background-image: url('{{ asset('assets_images/bg.jpg') }}');
+        .btn-accent:hover{ filter: brightness(0.98); }
+        .feature-icon{ color: var(--color-secondary); }
+        .accent-underline{ width: 80px; height: 4px; background: var(--color-accent); margin: 8px auto 0; border-radius: 2px; }
+        .logo-strip img{ max-height: 70px; object-fit: contain; }
+        .logo-strip{ gap: 24px; }
+        
+        .jumbotron {
+            min-height: 80vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
             background-size: cover;
             background-position: center;
             position: relative;
-            color:#fff;
+            padding: 5rem 1rem 4rem; /* extra top padding so content tidak tertutup navbar, tapi background menempel ke header */
         }
 
-        .hero-overlay{
-            position:absolute;
-            inset:0;
-            background: linear-gradient(120deg, rgba(0,0,0,0.7), rgba(0,0,0,0.35));
+        .jumbotron::after {
+            content: '';
+            position: absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background: rgba(0,0,0,0.5); 
         }
 
-        .hero-content{
-            position:relative;
-            z-index:1;
-            padding:6rem 0 4rem;
-        }
-
-        .hero-title{ font-weight:700; }
-        .hero-subtitle{ max-width:640px; }
-
-        .summary-card{
-            border-radius: 0.75rem;
-            border: none;
-            box-shadow: 0 10px 25px rgba(11,34,48,0.08);
-        }
-
-        .summary-label{ font-size:.9rem; text-transform:uppercase; letter-spacing:.04em; color:#7b8a97; }
-        .summary-value{ font-size:1.6rem; font-weight:700; }
-
-        .accent-underline{ width:80px; height:4px; background:var(--color-accent); border-radius:2px; margin:8px 0 0; }
-
-        .section-title{ font-weight:600; }
-        .section-subtitle{ color:#6c7a86; }
-
-        .data-section{
-            background:#ffffff;
-            border-radius:1rem;
-            box-shadow:0 8px 24px rgba(11,34,48,0.06);
-            padding:1.5rem 1.5rem 1.25rem;
-            margin-bottom:1.5rem;
-        }
-
-        .chart-wrapper{
+        .jumbotron-content {
             position: relative;
-            height: 220px;
+            z-index: 1;
+        }
+        .hero-title{ animation: fadeDown 0.9s ease-out both; }
+        .hero-subtitle{ animation: fadeDown 1.1s ease-out both; }
+        .hero-cta{ animation: fadeUp 1.3s ease-out both; }
+
+        @keyframes fadeDown {
+            from{ opacity:0; transform: translateY(-16px); }
+            to{ opacity:1; transform: translateY(0); }
         }
 
-        .table thead th{
-            font-size:.8rem;
-            text-transform:uppercase;
-            letter-spacing:.06em;
-            color:#7b8a97;
-            border-bottom-width:1px;
-            border-color:#e4e9f0;
+        @keyframes fadeUp {
+            from{ opacity:0; transform: translateY(16px); }
+            to{ opacity:1; transform: translateY(0); }
+        }
+        .feature-card{ opacity:0; transform: translateY(18px); }
+        .feature-card.in-view{ animation: fadeUp 0.7s ease-out forwards; }
+        .feature-card.delay-1.in-view{ animation-delay: 0.15s; }
+        .feature-card.delay-2.in-view{ animation-delay: 0.3s; }
+
+    .feature-icon {
+            font-size: 3rem;
+            color: var(--color-secondary);
         }
 
-        .table tbody td{
-            vertical-align:middle;
-            font-size:.9rem;
-        }
-
-        .badge-status{
-            font-size:.75rem;
-            text-transform:uppercase;
-            letter-spacing:.06em;
-        }
-
-        footer{
+        /* Footer */
+        footer {
             background: var(--color-secondary);
-            color:#e8f3f2;
-            padding:2rem 0 1.5rem;
-            margin-top:2rem;
+            color: #ecf4f3;
+            padding: 4rem 1rem 2rem;
+        } 
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
         }
 
-        @media (max-width: 767.98px){
-            .hero-content{ padding:5rem 0 3rem; }
-            .hero-title{ font-size:1.8rem; }
+        .footer-section h3 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 700;
         }
+        .footer-section .title-underline {
+            width: 64px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--color-accent);
+            margin: 0.25rem 0 1rem;
+        }
+
+        .footer-section h3:after { content: none; }
+
+        .footer-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .social-links { display: flex; gap: 12px; }
+        .social-links a {
+            width: 40px; height: 40px; border-radius: 999px;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.15); color: #fff; text-decoration: none;
+            transition: background .2s ease, transform .2s ease;
+        }
+        .social-links a:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+        .contact-info p { margin: .5rem 0; color: #e8f0ef; }
+        .contact-info i { width: 20px; display: inline-block; }
+        .copyright { color: #d7e7e6; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 2rem; padding-top: 1.25rem; text-align: center; }
+
+        @media (max-width: 767.98px) {
+            .navbar{ padding-top: 0.35rem; padding-bottom: 0.35rem; }
+            .navbar-brand img{ height: 32px; }
+
+            .jumbotron{
+                min-height: 70vh;
+                padding: 4.5rem 1.25rem 3.5rem;
+            }
+
+            .jumbotron-content h1{
+                font-size: 1.75rem;
+            }
+
+            .jumbotron-content p{
+                font-size: 0.95rem;
+            }
+
+            footer{
+                padding: 2.5rem 1rem 1.5rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .jumbotron{
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark">
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
             <a class="navbar-brand" href="#">
                 <img src="{{ asset('assets_images/Logo Kemenkes BKK Bengkulu.png') }}" alt="Logo Kemenkes BKK Bengkulu">
@@ -136,423 +200,68 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                     <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#ringkasan">Ringkasan</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#data">Data</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Fitur</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#footer">Kontak</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-accent ms-lg-2" href="{{ route('login') }}">Masuk</a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <section class="hero-section">
-        <div class="hero-overlay"></div>
-        <div class="container hero-content">
-            <div class="row align-items-center">
-                <div class="col-lg-7 mb-4 mb-lg-0">
-                    <h1 class="hero-title display-5 mb-3">Dashboard Karantina Kesehatan</h1>
-                    <p class="hero-subtitle mb-3">
-                        Menyajikan informasi harian mengenai alat angkut, penumpang, penyakit, pelayanan kesehatan,
-                        kesehatan lingkungan, dan vektor penyakit di wilayah kerja Kantor Kesehatan Pelabuhan.
-                    </p>
-                    <p class="mb-3 fw-semibold">
-                        Rentang pemantauan:
-                        @if($startDate && $endDate)
-                            <span class="badge bg-light text-dark ms-1">
-                                {{ \Carbon\Carbon::parse($startDate)->translatedFormat('d F Y') }}
-                                &ndash;
-                                {{ \Carbon\Carbon::parse($endDate)->translatedFormat('d F Y') }}
-                            </span>
-                        @else
-                            <span class="badge bg-warning text-dark ms-1">Belum ada data</span>
-                        @endif
-                    </p>
-                    <a href="#data" class="btn btn-accent btn-lg me-2 mb-2">Lihat Data</a>
-                </div>
-                <div class="col-lg-5">
-                    <form method="GET" action="{{ route('welcome') }}" class="bg-light bg-opacity-75 p-3 rounded-3 shadow-sm">
-                        <div class="mb-2 small text-muted text-uppercase">Pilih Rentang Tanggal</div>
-                        <div class="row g-2 align-items-center">
-                            <div class="col-12 col-sm-5">
-                                <input type="date" name="tanggal_mulai" class="form-control form-control-sm" value="{{ $startDate }}">
-                            </div>
-                            <div class="col-12 col-sm-5">
-                                <input type="date" name="tanggal_selesai" class="form-control form-control-sm" value="{{ $endDate }}">
-                            </div>
-                            <div class="col-12 col-sm-2 d-grid">
-                                <button type="submit" class="btn btn-secondary btn-sm">Tampilkan</button>
-                            </div>
-                        </div>
-                        @if($startDate && $endDate)
-                            <div class="mt-2 small text-muted">
-                                Menampilkan data untuk rentang tanggal yang dipilih.
-                            </div>
-                        @endif
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="ringkasan" class="py-4" style="background:#f0f4f9;">
+    <!-- Jumbotron / Hero Section -->
+<section class="jumbotron" style="background-image: url('{{ asset('assets_images/bg.jpg') }}');">
+    <div class="jumbotron-content text-center">
+        <h1 class="display-4 fw-bold hero-title">Aplikasi Pengajuan Usulan Permintaan ATK</h1>
+        <p class="lead hero-subtitle">Balai Kekarantinaan Kesehatan Kelas II Bengkulu</p>
+        <a href="{{ route('login') }}" class="btn btn-accent btn-lg mt-2 hero-cta">Masuk</a>
+    </div>
+</section>
+    <!-- Logo strip -->
+    <section class="py-4" style="background: #f7f9fb;">
         <div class="container">
-            <div class="row mb-3">
-                <div class="col-12 col-lg-8">
-                    <h2 class="section-title mb-1">Ringkasan Cepat</h2>
-                    <p class="section-subtitle mb-0">Gambaran umum data untuk tanggal pemantauan terpilih.</p>
-                </div>
-            </div>
-
-            <div class="row g-3 mb-4">
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="card summary-card h-100">
-                        <div class="card-body">
-                            <div class="summary-label mb-1">Alat Angkut Datang</div>
-                            <div class="summary-value mb-1">{{ $globalSummary['total_alat_angkut_datang'] ?? 0 }}</div>
-                            <div class="text-muted small">Total unit</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="card summary-card h-100">
-                        <div class="card-body">
-                            <div class="summary-label mb-1">Alat Angkut Berangkat</div>
-                            <div class="summary-value mb-1">{{ $globalSummary['total_alat_angkut_berangkat'] ?? 0 }}</div>
-                            <div class="text-muted small">Total unit</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="card summary-card h-100">
-                        <div class="card-body">
-                            <div class="summary-label mb-1">Penumpang Datang</div>
-                            <div class="summary-value mb-1">{{ $globalSummary['total_penumpang_datang'] ?? 0 }}</div>
-                            <div class="text-muted small">Total orang</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="card summary-card h-100">
-                        <div class="card-body">
-                            <div class="summary-label mb-1">Penumpang Berangkat</div>
-                            <div class="summary-value mb-1">{{ $globalSummary['total_penumpang_berangkat'] ?? 0 }}</div>
-                            <div class="text-muted small">Total orang</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-3">
-                <div class="col-12 col-lg-8">
-                    <div class="data-section h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h5 class="mb-0">Aktivitas Per Lokasi</h5>
-                                <small class="text-muted">Perbandingan alat angkut dan penumpang datang/berangkat per lokasi</small>
-                            </div>
-                        </div>
-                        <div class="chart-wrapper">
-                            <canvas id="perLocationChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-4">
-                    <div class="data-section h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h5 class="mb-0">Komposisi Penyakit</h5>
-                                <small class="text-muted">Perbandingan kasus menular dan tidak menular</small>
-                            </div>
-                        </div>
-                        <div class="chart-wrapper">
-                            <canvas id="penyakitChart"></canvas>
-                        </div>
-                        <div class="mt-3 small text-muted">
-                            Total menular: <strong>{{ $globalSummary['total_penyakit_menular'] ?? 0 }}</strong> kasus<br>
-                            Total tidak menular: <strong>{{ $globalSummary['total_penyakit_tidak_menular'] ?? 0 }}</strong> kasus
-                        </div>
-                    </div>
-                </div>
+            <div class="d-flex justify-content-center align-items-center flex-wrap logo-strip">
+                <img src="{{ asset('assets_images/Logo Kemenkes BKK Bengkulu.png') }}" alt="Logo Kemenkes BKK Bengkulu">  
+                <img src="{{ asset('assets_images/Logo Karantina Kesehatan.png') }}" alt="Logo Karantina Kesehatan">
+                <img src="{{ asset('assets_images/Logo BKK BKL.png') }}" alt="Logo BKK Bengkulu">
             </div>
         </div>
     </section>
 
-    <section id="data" class="py-4">
+    <!-- Fitur -->
+    <section id="features" class="py-5">
         <div class="container">
-            <div class="row mb-3">
-                <div class="col-12 col-lg-8">
-                    <h2 class="section-title mb-1">Detail Data Terbaru</h2>
-                    <p class="section-subtitle mb-0">Menampilkan hingga 10 entri terbaru dari setiap jenis data.</p>
-                </div>
+            <div class="row text-center mb-4">
+                <h2>Fitur Utama</h2>
+                <p class="text-muted">Fitur-fitur yang memudahkan pengajuan dan pengelolaan permintaan ATK</p>
+                <div class="accent-underline"></div>
             </div>
-
-            <div class="row">
-                <div class="col-lg-6 mb-3">
-                    <div class="data-section">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h5 class="mb-0">Alat Angkut</h5>
-                                <small class="text-muted">Kedatangan dan keberangkatan alat angkut</small>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-sm mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Tanggal</th>
-                                        <th>Lokasi</th>
-                                        <th>Jenis</th>
-                                        <th class="text-end">Jumlah</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($alatAngkut as $row)
-                                        <tr>
-                                            <td>{{ \Carbon\Carbon::parse($row->tanggal)->format('d/m/Y') }}</td>
-                                            <td>{{ $row->lokasi }}</td>
-                                            <td>
-                                                <span class="badge badge-status bg-{{ $row->jenis === 'datang' ? 'success' : 'primary' }}">
-                                                    {{ ucfirst($row->jenis) }}
-                                                </span>
-                                            </td>
-                                            <td class="text-end">{{ $row->jumlah }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="4" class="text-center text-muted">Belum ada data alat angkut.</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm feature-card">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">📋</div>
+                            <h5 class="card-title">Pengajuan ATK</h5>
+                            <p class="card-text">Ajukan kebutuhan ATK per unit/bagian dengan data yang rapi dan terstruktur.</p>
                         </div>
                     </div>
                 </div>
-
-                <div class="col-lg-6 mb-3">
-                    <div class="data-section">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h5 class="mb-0">Penumpang</h5>
-                                <small class="text-muted">Kedatangan dan keberangkatan penumpang</small>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-sm mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Tanggal</th>
-                                        <th>Lokasi</th>
-                                        <th>Jenis</th>
-                                        <th class="text-end">Jumlah</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($penumpang as $row)
-                                        <tr>
-                                            <td>{{ \Carbon\Carbon::parse($row->tanggal)->format('d/m/Y') }}</td>
-                                            <td>{{ $row->lokasi }}</td>
-                                            <td>
-                                                <span class="badge badge-status bg-{{ $row->jenis === 'datang' ? 'success' : 'primary' }}">
-                                                    {{ ucfirst($row->jenis) }}
-                                                </span>
-                                            </td>
-                                            <td class="text-end">{{ $row->jumlah }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="4" class="text-center text-muted">Belum ada data penumpang.</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm feature-card delay-1">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">📊</div>
+                            <h5 class="card-title">Monitoring Status</h5>
+                            <p class="card-text">Pantau status pengajuan: draft, diajukan, disetujui, atau ditolak.</p>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="row">
-                <div class="col-lg-6 mb-3">
-                    <div class="data-section">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h5 class="mb-0">Penyakit</h5>
-                                <small class="text-muted">Kasus penyakit menular dan tidak menular</small>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-sm mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Tanggal</th>
-                                        <th>Kategori</th>
-                                        <th>Penyakit</th>
-                                        <th class="text-end">Jumlah</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($penyakit as $row)
-                                        <tr>
-                                            <td>{{ \Carbon\Carbon::parse($row->tanggal)->format('d/m/Y') }}</td>
-                                            <td>
-                                                <span class="badge badge-status bg-{{ $row->kategori === 'menular' ? 'danger' : 'secondary' }}">
-                                                    {{ str_replace('_', ' ', ucfirst($row->kategori)) }}
-                                                </span>
-                                            </td>
-                                            <td>{{ $row->nama_penyakit }}</td>
-                                            <td class="text-end">{{ $row->jumlah }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="4" class="text-center text-muted">Belum ada data penyakit.</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 mb-3">
-                    <div class="data-section">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h5 class="mb-0">Pelayanan Kesehatan</h5>
-                                <small class="text-muted">Pelayanan kesehatan yang diberikan</small>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-sm mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Tanggal</th>
-                                        <th>Jenis Pelayanan</th>
-                                        <th class="text-end">Jumlah</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($pelayanan as $row)
-                                        <tr>
-                                            <td>{{ \Carbon\Carbon::parse($row->tanggal)->format('d/m/Y') }}</td>
-                                            <td>{{ $row->jenis_pelayanan }}</td>
-                                            <td class="text-end">{{ $row->jumlah }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="3" class="text-center text-muted">Belum ada data pelayanan kesehatan.</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-lg-6 mb-3">
-                    <div class="data-section">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h5 class="mb-0">Kesehatan Lingkungan</h5>
-                                <small class="text-muted">Hasil pemeriksaan parameter lingkungan</small>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-sm mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Tanggal</th>
-                                        <th>Lokasi</th>
-                                        <th>Parameter</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($kesling as $row)
-                                        @php
-                                            $params = [
-                                                'Boraks' => $row->boraks,
-                                                'Formalin' => $row->formalin,
-                                                'Air Minum' => $row->air_minum,
-                                                'Suhu' => $row->suhu,
-                                                'Kelembapan' => $row->kelembapan,
-                                                'Pencahayaan' => $row->pencahayaan,
-                                                'Kebisingan' => $row->kebisingan,
-                                            ];
-                                        @endphp
-                                        @foreach($params as $label => $status)
-                                            @if(!is_null($status))
-                                                <tr>
-                                                    <td>{{ \Carbon\Carbon::parse($row->tanggal)->format('d/m/Y') }}</td>
-                                                    <td>{{ $row->lokasi }}</td>
-                                                    <td>{{ $label }}</td>
-                                                    <td>
-                                                        <span class="badge badge-status bg-{{ $status === 'MS' ? 'success' : 'danger' }}">
-                                                            {{ $status }}
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                            @endif
-                                        @endforeach
-                                    @empty
-                                        <tr>
-                                            <td colspan="4" class="text-center text-muted">Belum ada data kesehatan lingkungan.</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 mb-3">
-                    <div class="data-section">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h5 class="mb-0">Vektor Penyakit</h5>
-                                <small class="text-muted">Kehadiran lalat, kecoa, dan jentik DBD</small>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-sm mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Tanggal</th>
-                                        <th>Lokasi</th>
-                                        <th>Vektor</th>
-                                        <th>Kehadiran</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($vektor as $row)
-                                        @php
-                                            $vektorParams = [
-                                                'Lalat' => $row->lalat,
-                                                'Kecoa' => $row->kecoa,
-                                                'Jentik DBD' => $row->jentik_dbd,
-                                            ];
-                                        @endphp
-                                        @foreach($vektorParams as $label => $exist)
-                                            <tr>
-                                                <td>{{ \Carbon\Carbon::parse($row->tanggal)->format('d/m/Y') }}</td>
-                                                <td>{{ $row->lokasi }}</td>
-                                                <td>{{ $label }}</td>
-                                                <td>
-                                                    <span class="badge badge-status bg-{{ $exist ? 'danger' : 'success' }}">
-                                                        {{ $exist ? 'Ada' : 'Tidak Ada' }}
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    @empty
-                                        <tr>
-                                            <td colspan="4" class="text-center text-muted">Belum ada data vektor.</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm feature-card delay-2">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">🔒</div>
+                            <h5 class="card-title">Akses Terproteksi</h5>
+                            <p class="card-text">Akses aman melalui login dengan pemisahan peran user dan admin.</p>
                         </div>
                     </div>
                 </div>
@@ -560,98 +269,123 @@
         </div>
     </section>
 
+  
+    <!-- Footer -->
     <footer>
-        <div class="container text-center">
-            <div class="mb-1 small">Balai Kekarantinaan Kesehatan Kelas II Bengkulu</div>
-            <div class="small">&copy; {{ date('Y') }}. Semua hak dilindungi.</div>
+        <div class="container" id="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <div class="title-underline"></div>
+                    <p>Aplikasi ini membantu mempermudah proses pengajuan usulan permintaan ATK agar lebih cepat, tertib, dan transparan.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/bkkbengkulu" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3.5L18 10h-3V7a1 1 0 0 1 1-1h2z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/bkkbengkulu?igsh=MTZiYXRmdnZic2o2ZA==" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="https://youtube.com/@bkkbengkulu?si=UxrSHyaA7thIl4o7" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+                            </svg>
+                        </a>
+                        <a href="tel:(0736)51616" aria-label="Telepon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92V21a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3 7.18 2 2 0 0 1 5 5h4.09a1 1 0 0 1 1 .75l1.12 4.49a1 1 0 0 1-.27.95l-2.2 2.2a16 16 0 0 0 6.86 6.86l2.2-2.2a1 1 0 0 1 .95-.27l4.49 1.12a1 1 0 0 1 .75 1z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <div class="title-underline"></div>
+                    <div class="contact-info">
+                        <p>
+                            <span class="me-2" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                            </span>
+                            Jl. Depati Payung Negara, Pekan Sabtu. Kota Bengkulu
+                        </p>
+                        <p>
+                            <span class="me-2" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92V21a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3 7.18 2 2 0 0 1 5 5h4.09a1 1 0 0 1 1 .75l1.12 4.49a1 1 0 0 1-.27.95l-2.2 2.2a16 16 0 0 0 6.86 6.86l2.2-2.2a1 1 0 0 1 .95-.27l4.49 1.12a1 1 0 0 1 .75 1z" />
+                                </svg>
+                            </span>
+                            (0736) 51616
+                        </p>
+                        <p>
+                            <span class="me-2" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16v16H4z" />
+                                    <polyline points="4,4 12,13 20,4" />
+                                </svg>
+                            </span>
+                            bkkbengkulu@gmail.com
+                        </p>
+                        <p>
+                            <span class="me-2" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                            </span>
+                            Senin - Jumat: 08:00 - 16:00 WIB
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 BKK Kota Bengkulu. Semua Hak Dilindungi.
+            </div>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Data dari server untuk chart
-            const locations = @json($locations ?? []);
-            const perLocation = @json($perLocation ?? []);
-            const globalSummary = @json($globalSummary ?? []);
+            const navbar = document.querySelector('.navbar');
 
-            // Siapkan dataset per lokasi
-            const aaDatang = locations.map(l => (perLocation[l]?.alat_angkut_datang) ?? 0);
-            const aaBerangkat = locations.map(l => (perLocation[l]?.alat_angkut_berangkat) ?? 0);
-            const pnDatang = locations.map(l => (perLocation[l]?.penumpang_datang) ?? 0);
-            const pnBerangkat = locations.map(l => (perLocation[l]?.penumpang_berangkat) ?? 0);
+            const onScroll = () => {
+                if (!navbar) return;
+                if (window.scrollY > 80) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            };
 
-            const perLocationCanvas = document.getElementById('perLocationChart');
-            if (perLocationCanvas && locations.length > 0 && window.Chart) {
-                new Chart(perLocationCanvas, {
-                    type: 'bar',
-                    data: {
-                        labels: locations,
-                        datasets: [
-                            {
-                                label: 'AA Datang',
-                                data: aaDatang,
-                                backgroundColor: 'rgba(22, 179, 172, 0.8)',
-                            },
-                            {
-                                label: 'AA Berangkat',
-                                data: aaBerangkat,
-                                backgroundColor: 'rgba(22, 179, 172, 0.35)',
-                            },
-                            {
-                                label: 'Penumpang Datang',
-                                data: pnDatang,
-                                backgroundColor: 'rgba(210, 220, 2, 0.9)',
-                            },
-                            {
-                                label: 'Penumpang Berangkat',
-                                data: pnBerangkat,
-                                backgroundColor: 'rgba(210, 220, 2, 0.45)',
-                            },
-                        ],
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { position: 'bottom' },
-                        },
-                        scales: {
-                            x: { stacked: false },
-                            y: { beginAtZero: true },
-                        },
-                    },
+            window.addEventListener('scroll', onScroll);
+            onScroll();
+
+            // Scroll-triggered animation for cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            if (featureCards.length > 0 && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-view');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.25
                 });
-            }
 
-            // Chart penyakit (doughnut)
-            const penyakitCanvas = document.getElementById('penyakitChart');
-            if (penyakitCanvas && window.Chart) {
-                const menular = globalSummary.total_penyakit_menular ?? 0;
-                const tidakMenular = globalSummary.total_penyakit_tidak_menular ?? 0;
-
-                new Chart(penyakitCanvas, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['Menular', 'Tidak Menular'],
-                        datasets: [{
-                            data: [menular, tidakMenular],
-                            backgroundColor: [
-                                'rgba(220, 53, 69, 0.9)',
-                                'rgba(108, 117, 125, 0.9)',
-                            ],
-                            borderWidth: 1,
-                        }],
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { position: 'bottom' },
-                        },
-                    },
-                });
+                featureCards.forEach(card => observer.observe(card));
+            } else {
+                featureCards.forEach(card => card.classList.add('in-view'));
             }
         });
     </script>

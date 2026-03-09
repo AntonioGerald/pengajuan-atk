@@ -22,7 +22,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-        'nip', // optional, used by penilaian listing
+        'nip',
+        'team_id',
     ];
 
     /**
@@ -48,24 +49,9 @@ class User extends Authenticatable
         ];
     }
 
-    public function penilaian()
+    public function team()
     {
-        return $this->hasMany(PenilaianPegawai::class);
-    }
-
-    public function teams()
-    {
-        return $this->belongsToMany(Team::class)->withPivot('role_in_team')->withTimestamps();
-    }
-
-    public function teamsAsKetua()
-    {
-        return $this->teams()->wherePivot('role_in_team','ketua');
-    }
-
-    public function teamsAsAnggota()
-    {
-        return $this->teams()->wherePivot('role_in_team','anggota');
+        return $this->belongsTo(Team::class);
     }
 
 }
